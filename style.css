@@ -618,7 +618,7 @@ h2 {
    لعرض التأثير كامل وهو مثبّت بالشاشة (sticky) تحتها */
 .scrollytelling {
   position: relative;
-  height: 250vh;
+  height: 200vh; /* كان 250vh — قصّرناه مع إلغاء الفراغ البيج قبل وبعد التأثير */
 }
 
 .scrollytelling__sticky {
@@ -630,7 +630,7 @@ h2 {
   align-items: center;
   justify-content: center;
 
-  background: var(--color-bg); /* نفس خلفية الصفحة بالبداية والنهاية */
+  background: var(--color-ink); /* غامق من البداية — يكمّل غمقان الهيرو بدون فراغ بيج */
 }
 
 /* طبقة التعتيم — تبدأ شفافة (تبان خلفية الصفحة العادية)،
@@ -741,7 +741,7 @@ h2 {
    نفسها (CSS) خفيفة جداً على الأداء أصلاً، فما احتجنا نلغيها */
 @media (max-width: 900px) {
   .scrollytelling {
-    height: 180vh;
+    height: 160vh;
   }
 
   .marquee-img {
@@ -753,10 +753,9 @@ h2 {
 /* لو الزائر مفعّل "تقليل الحركة" (من إعدادات ويندوز/ماك/الجوال):
    JS ما يشغّل تأثير الظهور التدريجي، فكانت الطبقات تبقى شفافة (opacity: 0)
    ويطلع مكان القسم فراغ بيج طويل. هنا نعرضه ثابت: غامق ومليان من البداية،
-   بارتفاع شاشة وحدة بدل 250vh، والصفوف واقفة بدون حركة */
+   بارتفاع شاشة وحدة بدل 200vh، والصفوف واقفة بدون حركة */
 @media (prefers-reduced-motion: reduce) {
-  .scrollytelling,
-  .scrollytelling:is(*) {
+  .scrollytelling {
     height: auto;
   }
 
@@ -809,6 +808,19 @@ h2 {
   color: var(--color-copper);
 }
 
+/* فاصل ذهبي تحت عناوين الأقسام — خط ونقاط مأخوذة من شعار كوكب نفسه */
+.section__heading h2::after,
+.about h2::after,
+.section--contact h2::after {
+  content: "";
+  display: block;
+  width: 120px;
+  height: 12px;
+  margin: 0.6rem auto 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12'%3E%3Cg fill='%23ad8127'%3E%3Crect x='0' y='5.5' width='46' height='1'/%3E%3Ccircle cx='53' cy='6' r='2'/%3E%3Ccircle cx='60' cy='6' r='3'/%3E%3Ccircle cx='67' cy='6' r='2'/%3E%3Crect x='74' y='5.5' width='46' height='1'/%3E%3C/g%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
 /* ===== Best Sellers Grid ===== */
 .bestsellers-grid {
   display: grid;
@@ -824,6 +836,13 @@ h2 {
      بنفس الصف حتى لو منتج عنده سعر واحد والثاني ثلاث أسعار */
   display: flex;
   flex-direction: column;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* بعد انتهاء حركة الظهور: حركة الهوفر تصير سريعة (0.3s) بدل بطء الظهور (0.7s) */
+.product-card.is-settled {
   transition:
     transform 0.3s ease,
     box-shadow 0.3s ease;
@@ -924,7 +943,7 @@ h2 {
   gap: 0.4rem;
   padding: 0.6rem 0.5rem;
   border: 1px solid var(--color-gold);
-  color: var(--color-gold);
+  color: var(--color-copper); /* نص أغمق من الإطار — تباين كافي للقراءة */
   font-size: 0.85rem;
   font-weight: 500;
   text-decoration: none;
@@ -1002,7 +1021,17 @@ h2 {
 .load-more-btn {
   display: none; /* JS يبديها flex/inline-block لما يكون فيه منتجات ما ظهرت بعد */
   background: transparent;
-  color: var(--color-ink);
+  color: var(--color-ink); /* نص داكن عشان التباين يكون كافي للقراءة */
+  border-color: var(--color-copper);
+  padding: 0.9rem 3rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.load-more-btn:hover {
+  background: var(--color-copper);
+  color: var(--color-card);
 }
 
 .load-more-btn.is-visible {
@@ -1011,14 +1040,56 @@ h2 {
 
 /* ===== About ===== */
 .about {
-  max-width: 650px;
+  position: relative;
+  max-width: 720px;
   margin: 0 auto;
+  padding: 3rem 2.5rem;
   text-align: center;
+  border: 1px solid var(--color-border);
+  background: var(--color-card);
+  overflow: hidden;
+}
+
+/* إطار داخلي رفيع — لمسة فخامة مثل بطاقات العطور */
+.about::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid var(--color-border);
+  pointer-events: none;
+}
+
+/* شعار كوكب باهت جداً بالخلفية */
+.about::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("logo.webp") center / 60% no-repeat;
+  opacity: 0.06;
+  pointer-events: none;
 }
 
 .about h2 {
-  font-size: 1.75rem;
-  margin-bottom: 1.25rem;
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.about p {
+  position: relative;
+  z-index: 1;
+  font-size: 1.1rem;
+  line-height: 2.1;
+}
+
+@media (max-width: 600px) {
+  .about {
+    padding: 2.25rem 1.25rem;
+  }
+
+  .about p {
+    font-size: 1rem;
+    line-height: 1.95;
+  }
 }
 
 /* ===== Contact ===== */
@@ -1048,16 +1119,47 @@ h2 {
 }
 
 .social-links {
-  margin-top: 2rem;
+  margin-top: 2.5rem;
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 2rem;
+  gap: 1.75rem;
 }
 
 .social-links a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
   font-weight: 500;
-  border-bottom: 1px solid var(--color-ink);
-  padding-bottom: 2px;
+  color: var(--color-ink);
+}
+
+/* أيقونة دائرية بإطار ذهبي، تمتلئ ذهبي عند الهوفر */
+.social-links__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid var(--color-gold);
+  color: var(--color-gold);
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.social-links__icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.social-links a:hover .social-links__icon,
+.social-links a:focus-visible .social-links__icon {
+  background: var(--color-gold);
+  color: var(--color-card);
 }
 
 /* =========================================================
@@ -1176,7 +1278,8 @@ h2 {
 /* ===== Footer ===== */
 .footer {
   text-align: center;
-  padding: 2rem 1.5rem;
+  /* مسافة جانبية تكفي الزر الدائري العائم (أسفل يسار) عشان ما يغطي نص الحقوق بالجوال */
+  padding: 2rem 4.5rem;
   background: var(--color-ink);
   color: var(--color-bg);
   font-size: 0.85rem;

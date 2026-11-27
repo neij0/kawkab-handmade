@@ -334,7 +334,14 @@ const bestSellerNames = [
   "خمرة الصندل",
   "مجموعة عينات كوكب",
 ];
-const bestSellers = allProducts.filter((p) => bestSellerNames.includes(p.name));
+// المنتجات اللي عندها صورة تطلع أول (والباقي بنفس ترتيبه) — عشان أول
+// شي يشوفه الزائر صور حقيقية، مب مربعات فاضية. لما تكتمل الصور ما يفرق شي
+const withPhotosFirst = (list) =>
+  [...list].sort((a, b) => Number(!a.imageUrl) - Number(!b.imageUrl));
+
+const bestSellers = withPhotosFirst(
+  allProducts.filter((p) => bestSellerNames.includes(p.name)),
+);
 
 /* =========================================================
    دالة تبني بطاقة منتج واحدة (تُستخدم مرتين: للأكثر مبيعاً
@@ -414,13 +421,32 @@ const revealObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        revealObserver.unobserve(entry.target);
+        const el = entry.target;
+        // البطاقات بنفس الصف تظهر بالتتابع (فرق 90ms بين كل وحدة)
+        el.style.transitionDelay = `${(Number(el.dataset.stagger) || 0) * 90}ms`;
+        el.classList.add("is-visible");
+        // بعد ما يخلص الظهور نشيل التأخير، عشان حركة الهوفر تصير فورية
+        el.addEventListener(
+          "transitionend",
+          () => {
+            el.style.transitionDelay = "";
+            el.classList.add("is-settled");
+          },
+          { once: true },
+        );
+        revealObserver.unobserve(el);
       }
     });
   },
   { threshold: 0.15 },
 );
+
+// رقم ترتيب كل بطاقة داخل صفها (0..3) — يستخدمه revealObserver للتتابع
+function setStagger(grid) {
+  grid.querySelectorAll(".product-card").forEach((card, i) => {
+    card.dataset.stagger = i % 4;
+  });
+}
 
 function observeAnimatedElements() {
   document.querySelectorAll(".animate-in:not(.is-visible)").forEach((el) => {
@@ -431,6 +457,7 @@ function observeAnimatedElements() {
 /* ===== عرض الأكثر مبيعاً ===== */
 const bestsellersGrid = document.getElementById("bestsellersGrid");
 bestsellersGrid.innerHTML = bestSellers.map(createProductCard).join("");
+setStagger(bestsellersGrid);
 
 /* ===== عرض الكتالوج الكامل ===== */
 const catalogGrid = document.getElementById("catalogGrid");
@@ -443,7 +470,7 @@ const loadMoreBtn = document.getElementById("loadMoreBtn");
    عادي، لأنها أصلاً أقل بكثير من 12 غالباً.
    ========================================================= */
 const CATALOG_PAGE_SIZE = 12;
-let currentCatalogList = allProducts; // القائمة الحالية بعد الفلترة
+let currentCatalogList = withPhotosFirst(allProducts); // القائمة الحالية بعد الفلترة
 let visibleCatalogCount = CATALOG_PAGE_SIZE;
 
 function renderCatalogPage() {
@@ -452,12 +479,14 @@ function renderCatalogPage() {
   observeAnimatedElements(); // نراقب بطاقات المنتجات الجديدة (بعد فلترة أو "عرض المزيد")
 
   // الزر يبان بس لو باقي منتجات بالقائمة الحالية ما ظهرت بعد
-  const hasMore = visibleCatalogCount < currentCatalogList.length;
-  loadMoreBtn.classList.toggle("is-visible", hasMore);
+  const remaining = currentCatalogList.length - visibleCatalogCount;
+  loadMoreBtn.classList.toggle("is-visible", remaining > 0);
+  loadMoreBtn.textContent = `عرض المزيد (${remaining})`;
+  setStagger(catalogGrid);
 }
 
 function renderCatalog(products, { paginate = false } = {}) {
-  currentCatalogList = products;
+  currentCatalogList = withPhotosFirst(products);
   visibleCatalogCount = paginate
     ? Math.min(CATALOG_PAGE_SIZE, products.length)
     : products.length; // فلتر مخصص (مب "الكل") → نعرض كل المطابق دفعة وحدة
@@ -704,32 +733,18 @@ if (!prefersReducedMotion) {
 
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
-  function darkOpacity(p) {
-    if (p < 0.2) return p / 0.2;
-    if (p > 0.8) return (1 - p) / 0.2;
-    return 1;
-  }
-
-  function textOpacity(p) {
-    if (p < 0.2) return 0;
-    if (p < 0.35) return (p - 0.2) / 0.15;
-    if (p < 0.65) return 1;
-    if (p < 0.8) return (0.8 - p) / 0.15;
-    return 0;
-  }
+  // قبل: الطبقة الغامقة كانت تبدأ شفافة وتغمق تدريجياً (وتفتح بالنهاية)،
+  // فكان يطلع فراغ بيج بطول شاشة تقريباً قبل القسم وبعده.
+  // الحين: الخلفية غامقة دايماً (تكمّل غمقان فيديو الهيرو بدون فاصل)،
+  // والصور والنص بس يظهرون بنعومة وقت دخول القسم للشاشة.
+  scrollyDark.style.opacity = 1;
 
   function updateScrollytelling() {
     const rect = scrollySection.getBoundingClientRect();
-    const scrollableDistance = scrollySection.offsetHeight - window.innerHeight;
-    const scrolled = -rect.top;
-    const progress = clamp(scrolled / scrollableDistance, 0, 1);
-
-    // توحيد الشفافية: الآن الظلام، والقطار، والنص يظهرون ويختفون في نفس اللحظة بالضبط
-    const currentOpacity = darkOpacity(progress);
-
-    scrollyDark.style.opacity = currentOpacity;
-    scrollyMarquee.style.opacity = currentOpacity;
-    scrollyText.style.opacity = currentOpacity;
+    // 0 لما بداية القسم عند أسفل الشاشة ← 1 لما توصل لنص الشاشة تقريباً
+    const entered = clamp((window.innerHeight - rect.top) / (window.innerHeight * 0.6), 0, 1);
+    scrollyMarquee.style.opacity = entered;
+    scrollyText.style.opacity = entered;
   }
 
   let scrollyTicking = false;
