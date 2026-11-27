@@ -11,19 +11,19 @@ const perfumes = [
     name: "خمرة التفاح",
     category: "عطور",
     price: "15مل: 35ر.س · 30مل: 75ر.س · 50مل: 130ر.س",
-    imageUrl: null,
+    imageUrl: "images/khumra/apple.webp",
   },
   {
     name: "خمرة المسك",
     category: "عطور",
     price: "15مل: 25ر.س · 30مل: 60ر.س · 50مل: 100ر.س",
-    imageUrl: null,
+    imageUrl: "images/khumra/musk.webp",
   },
   {
     name: "خمرة ذهب",
     category: "عطور",
     price: "15مل: 40ر.س · 30مل: 90ر.س · 50مل: 150ر.س",
-    imageUrl: null,
+    imageUrl: "images/khumra/dhahab.webp",
   },
   {
     name: "خمرة العنفر",
@@ -47,7 +47,7 @@ const perfumes = [
     name: "خمرة الظفرة",
     category: "عطور",
     price: "15مل: 40ر.س · 30مل: 90ر.س · 50مل: 150ر.س",
-    imageUrl: null,
+    imageUrl: "images/khumra/dufra.webp",
   },
   {
     name: "خمرة فيرزاتشي",
@@ -71,13 +71,13 @@ const perfumes = [
     name: "خمرة اللافندر",
     category: "عطور",
     price: "15مل: 25ر.س · 30مل: 60ر.س · 50مل: 100ر.س",
-    imageUrl: null,
+    imageUrl: "images/khumra/lavender.webp",
   },
   {
     name: "خمرة الهيل",
     category: "عطور",
     price: "15مل: 30ر.س · 30مل: 70ر.س · 50مل: 120ر.س",
-    imageUrl: null,
+    imageUrl: "images/khumra/cardamom.webp",
   },
   {
     name: "خمرة مشكّلة",
@@ -89,50 +89,50 @@ const perfumes = [
     name: "خمرة الليمون",
     category: "عطور",
     price: "15مل: 35ر.س · 30مل: 75ر.س · 50مل: 130ر.س",
-    imageUrl: null,
+    imageUrl: "images/khumra/lemon.webp",
   },
   {
     name: "خمرة الريل",
     category: "عطور",
     price: "15مل: 35ر.س · 30مل: 75ر.س · 50مل: 130ر.س",
-    imageUrl: null,
+    imageUrl: "images/khumra/rail.webp",
   },
   {
     name: "خمرة العود",
     category: "عطور",
     price: "15مل: 40ر.س · 30مل: 90ر.س · 50مل: 150ر.س",
-    imageUrl: null,
+    imageUrl: "images/khumra/oud.webp",
   },
   {
     name: "خمرة آرام",
     category: "عطور",
     price: "15مل: 40ر.س · 30مل: 90ر.س · 50مل: 150ر.س",
-    imageUrl: null,
+    imageUrl: "images/khumra/aram.webp",
   },
   {
     name: "خمرة سُكّره",
     category: "عطور",
     price: "15مل: 20ر.س · 30مل: 55ر.س · 50مل: 90ر.س",
-    imageUrl: null,
+    imageUrl: "images/khumra/sukkara.webp",
   },
   {
     name: "خمرة البرتقال",
     category: "عطور",
     price: "15مل: 35ر.س · 30مل: 75ر.س · 50مل: 130ر.س",
-    imageUrl: null,
+    imageUrl: "images/khumra/orange.webp",
   },
   {
     name: "خمرة الريحان",
     category: "عطور",
     price: "15مل: 30ر.س · 30مل: 70ر.س · 50مل: 120ر.س",
-    imageUrl: null,
+    imageUrl: "images/khumra/basil.webp",
   },
   {
     name: "خمرة شغف",
     category: "عطور",
     // ⚠️ سعر مؤقت (نفس فئة خمرة التفاح) — بدّله بالسعر الأصلي لما يتحدد
     price: "15مل: 35ر.س · 30مل: 75ر.س · 50مل: 130ر.س",
-    imageUrl: null,
+    imageUrl: "images/khumra/shaghaf.webp",
   },
   {
     name: "مجموعة عينات كوكب",
@@ -344,7 +344,7 @@ function createProductCard(product) {
   return `
     <div class="product-card animate-in" data-category="${product.category}">
       <div class="product-card__image">
-        ${product.imageUrl ? `<img src="${product.imageUrl}" alt="${product.name}">` : "صورة المنتج"}
+        ${product.imageUrl ? `<img src="${product.imageUrl}" alt="${product.name}" width="800" height="800" loading="lazy" decoding="async">` : "صورة المنتج"}
       </div>
       <div class="product-card__body">
         <h3>${product.name}</h3>
