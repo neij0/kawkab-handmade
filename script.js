@@ -832,3 +832,7 @@ if (heroDiscoverBtn && scrollytellingSec && bestsellersSec) {
     }, 2500);
   });
 }
+
+// سنة الحقوق بالفوتر تتحدث تلقائياً كل سنة (2023–السنة الحالية)
+const currentYearEl = document.getElementById("currentYear");
+if (currentYearEl) currentYearEl.textContent = new Date().getFullYear();
