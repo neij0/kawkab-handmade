@@ -681,6 +681,20 @@ const prefersReducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)",
 ).matches;
 
+// الشاشات العريضة جداً (أعرض من مجموعة الصور الوحدة، تقريباً 2000px):
+// القطار كان يخلّي فراغ بآخر الصف. نكرر المجموعتين مرة وحدة بس عند الحاجة،
+// والحركة (-50%) تضل سلسة لأن النصين لسه متطابقين
+document.querySelectorAll(".marquee-track").forEach((track) => {
+  const groups = [...track.querySelectorAll(".marquee-group")];
+  if (!groups.length || groups[0].offsetWidth >= window.innerWidth) return;
+  groups.forEach((group) => {
+    const copy = group.cloneNode(true);
+    copy.setAttribute("aria-hidden", "true");
+    copy.querySelectorAll("img").forEach((img) => (img.alt = ""));
+    track.appendChild(copy);
+  });
+});
+
 if (!prefersReducedMotion) {
   const scrollySection = document.getElementById("scrollytelling");
   const scrollyDark = document.getElementById("scrollyDark");

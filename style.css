@@ -750,8 +750,28 @@ h2 {
   }
 }
 
-/* لو الزائر مفعّل "تقليل الحركة"، نوقف حركة الصفوف كامل */
+/* لو الزائر مفعّل "تقليل الحركة" (من إعدادات ويندوز/ماك/الجوال):
+   JS ما يشغّل تأثير الظهور التدريجي، فكانت الطبقات تبقى شفافة (opacity: 0)
+   ويطلع مكان القسم فراغ بيج طويل. هنا نعرضه ثابت: غامق ومليان من البداية،
+   بارتفاع شاشة وحدة بدل 250vh، والصفوف واقفة بدون حركة */
 @media (prefers-reduced-motion: reduce) {
+  .scrollytelling,
+  .scrollytelling:is(*) {
+    height: auto;
+  }
+
+  .scrollytelling__sticky {
+    position: relative;
+    height: 100vh;
+    min-height: 520px;
+  }
+
+  .scrollytelling__dark,
+  .scrollytelling__marquee,
+  .scrollytelling__text {
+    opacity: 1;
+  }
+
   .marquee-track {
     animation: none;
   }
