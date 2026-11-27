@@ -3,7 +3,7 @@
 An Arabic-only (RTL) showcase website for a Sudanese family business that makes handmade perfumes, incense, and body and hair care products.
 There is no checkout: visitors browse the catalog and place orders through WhatsApp.
 
-**Live site:** https://kawkab-handmade.netlify.app
+**Live site:** https://kawkabhandmade.com
 
 ![Kawkab Handmade on desktop and mobile](docs/screenshot.png)
 

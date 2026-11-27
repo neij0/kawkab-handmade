@@ -340,16 +340,64 @@ const bestSellers = allProducts.filter((p) => bestSellerNames.includes(p.name));
    دالة تبني بطاقة منتج واحدة (تُستخدم مرتين: للأكثر مبيعاً
    وللكتالوج الكامل، بدل ما نكرر نفس الكود)
    ========================================================= */
+// رقم واتساب كوكب (بصيغة wa.me: بدون + وبدون أصفار في البداية)
+const WHATSAPP_NUMBER = "249900087466";
+
+// يحوّل نص السعر ("15مل: 35ر.س · 30مل: 75ر.س") لقائمة {الحجم، السعر}
+// ونضيف مسافة بين الرقم والوحدة ("15مل" ← "15 مل") عشان تنقرأ أوضح
+function parsePrice(price) {
+  const addSpace = (text) => text.replace(/(\d)(?=[^\d\s.,])/g, "$1 ");
+  return price.split("·").map((part) => {
+    const [label, value] = part.split(":").map((t) => t.trim());
+    return value
+      ? { label: addSpace(label), value: addSpace(value) }
+      : { label: "", value: addSpace(label) };
+  });
+}
+
+function createPriceList(price) {
+  if (!price) return "";
+  const rows = parsePrice(price)
+    .map(
+      ({ label, value }) => `
+        <li>
+          ${label ? `<span class="price-list__size"><bdi>${label}</bdi></span>` : ""}
+          <span class="price-list__value"><bdi>${value}</bdi></span>
+        </li>`,
+    )
+    .join("");
+  return `<ul class="price-list">${rows}</ul>`;
+}
+
+// رابط واتساب برسالة جاهزة فيها اسم المنتج — الزبون يضغط "إرسال" بس
+function createOrderLink(productName) {
+  const message = `مرحباً، أرغب بطلب: ${productName}`;
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
 function createProductCard(product) {
+  const image = product.imageUrl
+    ? `<img src="${product.imageUrl}" alt="${product.name}" width="800" height="800" loading="lazy" decoding="async">`
+    : // منتج بدون صورة لسه: شعار كوكب باهت بدل مربع فاضي
+      `<img class="product-card__placeholder" src="logo.webp" alt="" aria-hidden="true" width="631" height="431" loading="lazy">`;
+
   return `
     <div class="product-card animate-in" data-category="${product.category}">
-      <div class="product-card__image">
-        ${product.imageUrl ? `<img src="${product.imageUrl}" alt="${product.name}" width="800" height="800" loading="lazy" decoding="async">` : "صورة المنتج"}
-      </div>
+      <div class="product-card__image">${image}</div>
       <div class="product-card__body">
         <h3>${product.name}</h3>
         <p class="category">${product.category}</p>
-        ${product.price ? `<p class="price">${product.price}</p>` : ""}
+        ${createPriceList(product.price)}
+        <a
+          class="product-card__order"
+          href="${createOrderLink(product.name)}"
+          target="_blank"
+          rel="noopener"
+          aria-label="اطلب ${product.name} عبر واتساب"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.48 1.34 5L2 22l5.2-1.36a9.94 9.94 0 0 0 4.84 1.23h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.1.81.83-3.02-.2-.31a8.19 8.19 0 0 1-1.26-4.34c0-4.53 3.69-8.22 8.23-8.22 2.2 0 4.26.86 5.82 2.41a8.17 8.17 0 0 1 2.41 5.82c0 4.53-3.7 8.18-8.24 8.18Z"/></svg>
+          اطلب عبر واتساب
+        </a>
       </div>
     </div>
   `;

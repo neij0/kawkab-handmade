@@ -4,6 +4,33 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Kawkab Handmade | منتجات تجميل وعناية سودانية يدوية الصنع</title>
+    <meta
+      name="description"
+      content="كوكب هاندميد: خُمرة سودانية، بخور، دلكة، زيوت طبيعية ومرشات، مصنوعة يدوياً بحب. تصفّح الكتالوج واطلب مباشرة عبر واتساب."
+    />
+    <link rel="canonical" href="https://kawkabhandmade.com/" />
+    <meta name="theme-color" content="#efdecd" />
+
+    <!-- أيقونة الموقع (تظهر في تبويب المتصفح وعلى شاشة الآيفون لو أضافه الزائر) -->
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+    <!-- Open Graph: شكل الرابط لما ينرسل في واتساب أو إنستغرام أو تويتر -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ar_AR" />
+    <meta property="og:site_name" content="Kawkab Handmade" />
+    <meta property="og:url" content="https://kawkabhandmade.com/" />
+    <meta property="og:title" content="كوكب هاندميد | عطور وبخور ودلكة سودانية يدوية الصنع" />
+    <meta
+      property="og:description"
+      content="خُمرة سودانية، بخور، دلكة، زيوت ومرشات مصنوعة يدوياً. تصفّح الكتالوج واطلب عبر واتساب."
+    />
+    <meta property="og:image" content="https://kawkabhandmade.com/images/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="زجاجات خُمرة كوكب الذهبية مع شعار Kawkab Handmade" />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <!-- خطوط عربية: El Messiri للعناوين (أنيق وعصري، يمشي مع خطوط الشعار الرفيعة)، Tajawal للنصوص -->
     <!-- لون خلفية فوري: عشان ما تظهر شاشة سوداء/بيضاء لو الشبكة بطيئة -->
@@ -39,12 +66,13 @@
     <div id="preloader" class="preloader">
       <div class="preloader__logo-wrap">
         <img
-          src="logo.png"
+          src="logo.webp" width="631" height="431"
           alt="Kawkab Handmade"
           class="preloader__logo-face preloader__logo-face--front"
+          fetchpriority="high"
         />
         <img
-          src="logo.png"
+          src="logo.webp" width="631" height="431"
           alt=""
           class="preloader__logo-face preloader__logo-face--back"
         />
@@ -66,7 +94,7 @@
           <span></span>
         </button>
 
-        <img src="logo.png" alt="Kawkab Handmade" class="brand-logo" />
+        <img src="logo.webp" width="631" height="431" alt="Kawkab Handmade" class="brand-logo" />
         <nav class="nav">
           <a href="#bestsellers">الأكثر مبيعاً</a>
           <a href="#catalog">جميع المنتجات</a>
@@ -88,7 +116,7 @@
            يغطي زر الهمبرغر الأصلي بالهيدر وهو مفتوح، فما تقدر تشوفه
            ولا تضغطه عشان تقفل بدون هذا الزر -->
       <div class="mobile-drawer__header">
-        <img src="logo.png" alt="Kawkab Handmade" class="mobile-drawer__logo" />
+        <img src="logo.webp" width="631" height="431" alt="Kawkab Handmade" class="mobile-drawer__logo" />
         <button
           id="drawerClose"
           class="drawer-close"
@@ -223,7 +251,16 @@
       <!-- خلفية الفيديو/GIF — استبدل مصدر الفيديو بالملف اللي بتضيفه.
          لو بتستخدم GIF بدل فيديو، احذف عنصر <video> واستخدم:
          <img class="hero__bg" src="hero-bg.gif" alt=""> بدلاً منه -->
-      <video class="hero__bg" autoplay muted loop playsinline>
+      <!-- poster: صورة تظهر فوراً لو الفيديو تأخر أو ما اشتغل
+           (مثلاً آيفون بوضع توفير الطاقة أو نت ضعيف)، بدل شاشة غامقة فاضية -->
+      <video
+        class="hero__bg"
+        autoplay
+        muted
+        loop
+        playsinline
+        poster="images/hero-poster.webp"
+      >
         <source src="hero-bg.mp4" type="video/mp4" />
       </video>
       <div class="hero__overlay"></div>
@@ -278,72 +315,100 @@
                   src="images/scrolly-apple.webp"
                   alt="تفاح"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-cardamom.webp"
                   alt="هيل"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-frankincensewith_taifRose.webp"
                   alt="لبان"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-multiple_strawberries.webp"
                   alt="فراولة"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-orange.webp"
                   alt="برتقال"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-oudpowder.webp"
                   alt="عود"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-sugarcane.webp"
                   alt="قصب"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <!-- التكرار الداخلي لزيادة العرض -->
                 <img
                   src="images/scrolly-apple.webp"
                   alt="تفاح"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-cardamom.webp"
                   alt="هيل"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-frankincensewith_taifRose.webp"
                   alt="لبان"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-multiple_strawberries.webp"
                   alt="فراولة"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-orange.webp"
                   alt="برتقال"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-oudpowder.webp"
                   alt="عود"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-sugarcane.webp"
                   alt="قصب"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
 
@@ -353,71 +418,99 @@
                   src="images/scrolly-apple.webp"
                   alt="تفاح"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-cardamom.webp"
                   alt="هيل"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-frankincensewith_taifRose.webp"
                   alt="لبان"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-multiple_strawberries.webp"
                   alt="فراولة"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-orange.webp"
                   alt="برتقال"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-oudpowder.webp"
                   alt="عود"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-sugarcane.webp"
                   alt="قصب"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-apple.webp"
                   alt="تفاح"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-cardamom.webp"
                   alt="هيل"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-frankincensewith_taifRose.webp"
                   alt="لبان"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-multiple_strawberries.webp"
                   alt="فراولة"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-orange.webp"
                   alt="برتقال"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-oudpowder.webp"
                   alt="عود"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-sugarcane.webp"
                   alt="قصب"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
             </div>
@@ -432,61 +525,85 @@
                   src="images/scrolly-apple_2.webp"
                   alt="تفاح"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-Cloves.webp"
                   alt="قرنفل"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-Lavender.webp"
                   alt="لافندر"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-oil_apple.webp"
                   alt="زيت"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-oud.webp"
                   alt="عود"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-pear.webp"
                   alt="كمثرى"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-apple_2.webp"
                   alt="تفاح"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-Cloves.webp"
                   alt="قرنفل"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-Lavender.webp"
                   alt="لافندر"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-oil_apple.webp"
                   alt="زيت"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-oud.webp"
                   alt="عود"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-pear.webp"
                   alt="كمثرى"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
 
@@ -496,61 +613,85 @@
                   src="images/scrolly-apple_2.webp"
                   alt="تفاح"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-Cloves.webp"
                   alt="قرنفل"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-Lavender.webp"
                   alt="لافندر"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-oil_apple.webp"
                   alt="زيت"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-oud.webp"
                   alt="عود"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-pear.webp"
                   alt="كمثرى"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-apple_2.webp"
                   alt="تفاح"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-Cloves.webp"
                   alt="قرنفل"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-Lavender.webp"
                   alt="لافندر"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-oil_apple.webp"
                   alt="زيت"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-oud.webp"
                   alt="عود"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-pear.webp"
                   alt="كمثرى"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
             </div>
@@ -565,61 +706,85 @@
                   src="images/scrolly-basil.webp"
                   alt="ريحان"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-dhafrah.webp"
                   alt="ظفرة"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-lime.webp"
                   alt="ليمون"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-oil_drop.webp"
                   alt="قطرة"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-oudpoder_2.webp"
                   alt="مسحوق"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-pomegranate.webp"
                   alt="رمان"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-basil.webp"
                   alt="ريحان"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-dhafrah.webp"
                   alt="ظفرة"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-lime.webp"
                   alt="ليمون"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-oil_drop.webp"
                   alt="قطرة"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-oudpoder_2.webp"
                   alt="مسحوق"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-pomegranate.webp"
                   alt="رمان"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
 
@@ -629,61 +794,85 @@
                   src="images/scrolly-basil.webp"
                   alt="ريحان"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-dhafrah.webp"
                   alt="ظفرة"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-lime.webp"
                   alt="ليمون"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-oil_drop.webp"
                   alt="قطرة"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-oudpoder_2.webp"
                   alt="مسحوق"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-pomegranate.webp"
                   alt="رمان"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-basil.webp"
                   alt="ريحان"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-dhafrah.webp"
                   alt="ظفرة"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-lime.webp"
                   alt="ليمون"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-oil_drop.webp"
                   alt="قطرة"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-oudpoder_2.webp"
                   alt="مسحوق"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <img
                   src="images/scrolly-pomegranate.webp"
                   alt="رمان"
                   class="marquee-img"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
             </div>

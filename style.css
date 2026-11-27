@@ -800,10 +800,29 @@ h2 {
   background: var(--color-card);
   border: 1px solid var(--color-border);
   overflow: hidden;
+  /* عمود مرن: زر الطلب ينزل لآخر البطاقة دايماً، فتتساوى الأزرار
+     بنفس الصف حتى لو منتج عنده سعر واحد والثاني ثلاث أسعار */
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+@media (hover: hover) {
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(43, 31, 20, 0.12);
+  }
+
+  .product-card:hover .product-card__image img:not(.product-card__placeholder) {
+    transform: scale(1.04);
+  }
 }
 
 .product-card__image {
   aspect-ratio: 1 / 1;
+  overflow: hidden;
   background: #e4d7c2;
   display: flex;
   align-items: center;
@@ -817,11 +836,23 @@ h2 {
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.5s ease;
+}
+
+/* منتج بدون صورة: شعار كوكب باهت بالمنتصف بدل نص "صورة المنتج" */
+.product-card__image .product-card__placeholder {
+  width: 55%;
+  height: auto;
+  object-fit: contain;
+  opacity: 0.35;
 }
 
 .product-card__body {
   padding: 1.25rem;
   border-top: 3px solid var(--color-gold);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 .product-card__body h3 {
@@ -834,11 +865,58 @@ h2 {
   font-size: 0.85rem;
 }
 
-.product-card__body .price {
-  color: var(--color-ink);
+/* الأسعار: كل حجم بسطر لحاله — الحجم يمين والسعر يسار،
+   بدل سطر واحد طويل يتكسّر ويختلط فيه العربي بالأرقام */
+.price-list {
+  list-style: none;
+  margin: 0.6rem 0 0.9rem; /* المسافة السفلية تفصل الأسعار عن زر الطلب */
   font-size: 0.85rem;
-  margin-top: 0.4rem;
-  opacity: 0.85;
+  color: var(--color-ink);
+}
+
+.price-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.3rem 0;
+  border-bottom: 1px dashed var(--color-border);
+}
+
+.price-list li:last-child {
+  border-bottom: 0;
+}
+
+.price-list__size {
+  color: var(--color-copper);
+}
+
+.price-list__value {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* زر الطلب بكل بطاقة — يفتح واتساب برسالة فيها اسم المنتج */
+.product-card__order {
+  margin-top: auto; /* يدفع الزر لآخر البطاقة */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.6rem 0.5rem;
+  border: 1px solid var(--color-gold);
+  color: var(--color-gold);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.product-card__order:hover,
+.product-card__order:focus-visible {
+  background: var(--color-gold);
+  color: var(--color-card);
 }
 
 /* علامة بداية الكتالوج — بدون ارتفاع، ما تأثر على الشكل، JS بس يراقبها */
@@ -1159,8 +1237,12 @@ h2 {
     margin-bottom: 0.5rem;
   }
 
-  .product-card__body .price {
-    font-size: 0.85rem;
-    line-height: 1.4; /* مسافة بين سطور الأسعار لتسهيل القراءة (مهم لمنتجاتك متعددة الأحجام) */
+  .price-list {
+    font-size: 0.78rem;
+  }
+
+  .product-card__order {
+    font-size: 0.78rem;
+    padding: 0.55rem 0.25rem;
   }
 }
