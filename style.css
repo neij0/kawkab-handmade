@@ -1397,4 +1397,16 @@ h2 {
     font-size: 0.78rem;
     padding: 0.55rem 0.25rem;
   }
+
+/* الشاشات الضيقة جداً (مثل الشاشة الخارجية لجوالات Fold): "اطلب عبر واتساب"
+   ما تكفيها البطاقة وتنكسر لسطرين، فنخليها "اطلب" مع أيقونة واتساب بس */
+@media (max-width: 400px) {
+  .product-card__order {
+    white-space: nowrap;
+  }
+
+  .product-card__order-long {
+    display: none;
+  }
+}
 }
