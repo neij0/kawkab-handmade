@@ -29,7 +29,7 @@ const perfumes = [
     name: "خمرة العنفر",
     category: "عطور",
     price: "15مل: 40ر.س · 30مل: 90ر.س · 50مل: 150ر.س",
-    imageUrl: null,
+    imageUrl: "images/khumra/anfar.webp",
   },
   {
     name: "خمرة الكهرمان",
