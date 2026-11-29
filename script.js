@@ -710,18 +710,18 @@ const prefersReducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)",
 ).matches;
 
-// الشاشات العريضة جداً (أعرض من مجموعة الصور الوحدة، تقريباً 2000px):
-// القطار كان يخلّي فراغ بآخر الصف. نكرر المجموعتين مرة وحدة بس عند الحاجة،
-// والحركة (-50%) تضل سلسة لأن النصين لسه متطابقين
+// كل مجموعة تتحرك بمقدار عرضها، فلازم المجموعات (ناقص وحدة) تغطي عرض
+// الشاشة كامل، وإلا يطلع فراغ بآخر الصف. بالجوال مجموعتين تكفي، وبالشاشات
+// العريضة نضيف نسخ إضافية حسب الحاجة
 document.querySelectorAll(".marquee-track").forEach((track) => {
-  const groups = [...track.querySelectorAll(".marquee-group")];
-  if (!groups.length || groups[0].offsetWidth >= window.innerWidth) return;
-  groups.forEach((group) => {
-    const copy = group.cloneNode(true);
+  const first = track.querySelector(".marquee-group");
+  if (!first || !first.offsetWidth) return;
+  while ((track.children.length - 1) * first.offsetWidth < window.innerWidth && track.children.length < 8) {
+    const copy = first.cloneNode(true);
     copy.setAttribute("aria-hidden", "true");
     copy.querySelectorAll("img").forEach((img) => (img.alt = ""));
     track.appendChild(copy);
-  });
+  }
 });
 
 if (!prefersReducedMotion) {

@@ -698,41 +698,47 @@ h2 {
 .marquee-track {
   display: flex;
   width: max-content;
-  will-change: transform; /* طبقة GPU ثابتة للحركة — أنعم وأقل أخطاء رسم بـ Safari */
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
 }
 
+/* الحركة على كل مجموعة لحالها، مب على الصف كامل:
+   الصف الكامل كان طبقة عرضها ~9000 بكسل بشاشة الآيفون، أكبر من حد كرت
+   الشاشة بـ Safari، فكان يكرر أول صورتين ويركّب الصور فوق بعض.
+   المجموعة الوحدة أقل من نص هذا الحجم */
 .marquee-group {
   display: flex;
   gap: 1rem;
+  flex-shrink: 0;
+  will-change: transform;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
   padding-right: 1rem; /* يعوض الفراغ الأخير لتلتصق المجموعة الثانية بسلاسة */
 }
 
-/* السرعات */
-.marquee-row--1 .marquee-track {
-  animation: marqueeLeft 45s linear infinite;
+/* السرعات (نص المدة القديمة لأن المسافة صارت مجموعة من 7 صور بدل 14) */
+.marquee-row--1 .marquee-group {
+  animation: marqueeLeft 22s linear infinite;
 }
-.marquee-row--2 .marquee-track {
-  animation: marqueeRight 55s linear infinite;
+.marquee-row--2 .marquee-group {
+  animation: marqueeRight 27s linear infinite;
 }
-.marquee-row--3 .marquee-track {
-  animation: marqueeLeft 38s linear infinite;
+.marquee-row--3 .marquee-group {
+  animation: marqueeLeft 19s linear infinite;
 }
 
-/* الحركة تسحب بنسبة 50% فقط لأن لدينا مجموعتين متطابقتين */
+/* كل المجموعات تتحرك مع بعض بمقدار عرض مجموعة وحدة (100%)،
+   ولأنها متطابقة، نهاية الحركة = بدايتها بالضبط، فالدوران بدون قفزة */
 @keyframes marqueeLeft {
   from {
     transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translate3d(-50%, 0, 0);
+    transform: translate3d(-100%, 0, 0);
   }
 }
 
 @keyframes marqueeRight {
   from {
-    transform: translate3d(-50%, 0, 0);
+    transform: translate3d(-100%, 0, 0);
   }
   to {
     transform: translate3d(0, 0, 0);
@@ -805,7 +811,7 @@ h2 {
     opacity: 1;
   }
 
-  .marquee-track {
+  .marquee-group {
     animation: none;
   }
 }
