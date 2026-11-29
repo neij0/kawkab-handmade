@@ -986,7 +986,12 @@
     </section>
 
     <footer class="footer">
-      <p>© 2023–<span id="currentYear">2026</span> Kawkab Handmade — جميع الحقوق محفوظة</p>
+      <!-- السطر الإنجليزي داخل span باتجاه LTR، عشان المتصفح ما يقلب ترتيب
+           السنوات ("2026-2023") وسط النص العربي -->
+      <p>
+        <span dir="ltr">© 2023–<span id="currentYear">2026</span> Kawkab Handmade</span>
+        <span class="nowrap">— جميع الحقوق محفوظة</span>
+      </p>
     </footer>
 
     <!-- ===== زر واتساب عائم =====

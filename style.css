@@ -1119,17 +1119,20 @@ h2 {
 }
 
 .social-links {
-  margin-top: 2.5rem;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1.75rem;
+  margin: 2.5rem auto 0;
+  /* 3 أعمدة متساوية: كل أيقونة بمنتصف عمودها، فالمسافات بينها متساوية
+     حتى لو اسم "البريد الإلكتروني" أطول من الباقي */
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 24rem;
+  gap: 0.5rem;
 }
 
 .social-links a {
   display: flex;
   flex-direction: column;
   align-items: center;
+  text-align: center;
   gap: 0.5rem;
   font-size: 0.9rem;
   font-weight: 500;
@@ -1283,6 +1286,10 @@ h2 {
   background: var(--color-ink);
   color: var(--color-bg);
   font-size: 0.85rem;
+}
+
+.nowrap {
+  white-space: nowrap;
 }
 
 /* ===== Responsive ===== */
