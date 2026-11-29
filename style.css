@@ -688,11 +688,19 @@ h2 {
   overflow: hidden;
   display: flex;
   direction: ltr; /* يجبر الحركة من اليسار لليمين برمجياً مهما كانت لغة الموقع */
+  /* شفافية الصور صارت على الصف كامل (طبقة وحدة) بدل كل صورة لحالها.
+     Safari بالآيفون كان يرسم عشرات الطبقات الشفافة المتحركة غلط
+     (صور فوق بعض / آثار متكررة) */
+  opacity: 0.35;
+  contain: paint; /* أي رسم يبقى داخل حدود الصف */
 }
 
 .marquee-track {
   display: flex;
   width: max-content;
+  will-change: transform; /* طبقة GPU ثابتة للحركة — أنعم وأقل أخطاء رسم بـ Safari */
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
 
 .marquee-group {
@@ -715,19 +723,19 @@ h2 {
 /* الحركة تسحب بنسبة 50% فقط لأن لدينا مجموعتين متطابقتين */
 @keyframes marqueeLeft {
   from {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
 @keyframes marqueeRight {
   from {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
   to {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -737,9 +745,8 @@ h2 {
   object-fit: cover;
   border-radius: 10px;
   flex-shrink: 0;
-
-  /* 3. تخفيف سطوع الصور أكثر لكي يبرز النص فوقها ولا يزعج العين */
-  opacity: 0.35;
+  display: block;
+  /* تخفيف السطوع (0.35) صار على .marquee-row بدل كل صورة */
 }
 
 .scrollytelling__text {

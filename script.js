@@ -743,8 +743,13 @@ if (!prefersReducedMotion) {
     const rect = scrollySection.getBoundingClientRect();
     // 0 لما بداية القسم عند أسفل الشاشة ← 1 لما توصل لنص الشاشة تقريباً
     const entered = clamp((window.innerHeight - rect.top) / (window.innerHeight * 0.6), 0, 1);
-    scrollyMarquee.style.opacity = entered;
-    scrollyText.style.opacity = entered;
+    // نكتب القيمة بس لما تتغير فعلاً — كتابة الشفافية بكل حركة سكرول
+    // على طبقة فيها صور متحركة كانت تربك Safari بالآيفون
+    const value = String(Math.round(entered * 100) / 100);
+    if (scrollyMarquee.style.opacity !== value) {
+      scrollyMarquee.style.opacity = value;
+      scrollyText.style.opacity = value;
+    }
   }
 
   let scrollyTicking = false;
