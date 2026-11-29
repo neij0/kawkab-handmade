@@ -326,8 +326,10 @@ h2 {
 .mobile-drawer {
   position: fixed;
   top: 0;
+  /* من أعلى الشاشة لأسفلها الفعلي: كان height: 100vh، وكروم بالجوال يحسبها
+     كأن شريط العنوان مخفي، فلما يكون ظاهر ينقطع أسفل القائمة (الأيقونات) */
+  bottom: 0;
   left: 0;
-  height: 100vh;
   width: 75%;
   max-width: 300px;
   background: var(--color-bg);
@@ -531,7 +533,10 @@ h2 {
 .hero {
   position: relative;
   min-height: 100vh;
-  min-height: 100dvh; /* يراعي شريط العنوان بمتصفحات الجوال */
+  /* svh = ارتفاع الشاشة وشريط العنوان ظاهر، وهو رقم ثابت ما يتغير.
+     كان dvh (يتغير مع ظهور/اختفاء شريط كروم بالجوال)، فكان الهيرو يكبر
+     ويصغر أثناء السكرول وكل الصفحة تحته "تقفز" */
+  min-height: 100svh;
   display: flex;
   align-items: center;
   justify-content: center;
