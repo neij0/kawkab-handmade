@@ -53,7 +53,7 @@ const perfumes = [
     name: "خمرة فيرزاتشي",
     category: "عطور",
     price: "15مل: 20ر.س · 30مل: 55ر.س · 50مل: 90ر.س",
-    imageUrl: null,
+    imageUrl: "images/khumra/versace.webp",
   },
   {
     name: "خمرة المحلب",
