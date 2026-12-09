@@ -83,7 +83,7 @@ const perfumes = [
     name: "خمرة مشكّلة",
     category: "عطور",
     price: "15مل: 35ر.س · 30مل: 75ر.س · 50مل: 130ر.س",
-    imageUrl: null,
+    imageUrl: "images/khumra/mushakkala.webp",
   },
   {
     name: "خمرة الليمون",
