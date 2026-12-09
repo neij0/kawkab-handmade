@@ -717,31 +717,32 @@ h2 {
   padding-right: 1rem; /* يعوض الفراغ الأخير لتلتصق المجموعة الثانية بسلاسة */
 }
 
-/* السرعات (نص المدة القديمة لأن المسافة صارت مجموعة من 7 صور بدل 14) */
+/* السرعات */
 .marquee-row--1 .marquee-group {
-  animation: marqueeLeft 22s linear infinite;
+  animation: marqueeLeft 44s linear infinite;
 }
 .marquee-row--2 .marquee-group {
-  animation: marqueeRight 27s linear infinite;
+  animation: marqueeRight 54s linear infinite;
 }
 .marquee-row--3 .marquee-group {
-  animation: marqueeLeft 19s linear infinite;
+  animation: marqueeLeft 38s linear infinite;
 }
 
-/* كل المجموعات تتحرك مع بعض بمقدار عرض مجموعة وحدة (100%)،
-   ولأنها متطابقة، نهاية الحركة = بدايتها بالضبط، فالدوران بدون قفزة */
+/* كل صف فيه مجموعتين مختلفتين (أ و ب = 14 صورة ما تتكرر)، مكررات بالترتيب
+   أ ب أ ب... كل المجموعات تتحرك مع بعض بمقدار عرض مجموعتين (200%)،
+   فنهاية الحركة = بدايتها بالضبط، والدوران بدون قفزة */
 @keyframes marqueeLeft {
   from {
     transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translate3d(-100%, 0, 0);
+    transform: translate3d(-200%, 0, 0);
   }
 }
 
 @keyframes marqueeRight {
   from {
-    transform: translate3d(-100%, 0, 0);
+    transform: translate3d(-200%, 0, 0);
   }
   to {
     transform: translate3d(0, 0, 0);

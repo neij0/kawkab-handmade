@@ -714,19 +714,22 @@ const prefersReducedMotion = window.matchMedia(
 // أقصى مسافة انزلاق للصفوف مع السكرول (بكسل): ثلث الشاشة، وبحد أقصى 480
 const marqueeShiftRange = () => Math.min(window.innerWidth * 0.3, 480);
 
-// كل مجموعة تتحرك بمقدار عرضها، والصف كامل ينزلق لليسار لحد marqueeShiftRange
-// مع السكرول. فلازم المجموعات (ناقص وحدة) تغطي عرض الشاشة + مسافة الانزلاق،
-// وإلا يطلع فراغ بآخر الصف. نضيف نسخ حسب الحاجة (وعند تكبير النافذة)
+// كل صف = مجموعتين مختلفتين (أ و ب)، وكل المجموعات تتحرك بمقدار عرض
+// مجموعتين، والصف كامل ينزلق لليسار لحد marqueeShiftRange مع السكرول.
+// فلازم المجموعات (ناقص ثنتين) تغطي عرض الشاشة + مسافة الانزلاق، وإلا
+// يطلع فراغ بآخر الصف. نضيف نسخ من (أ ب) بنفس الترتيب حسب الحاجة
 function fillMarqueeRows() {
   const needed = window.innerWidth + marqueeShiftRange();
   document.querySelectorAll(".marquee-track").forEach((track) => {
-    const first = track.querySelector(".marquee-group");
-    if (!first || !first.offsetWidth) return;
-    while ((track.children.length - 1) * first.offsetWidth < needed && track.children.length < 10) {
-      const copy = first.cloneNode(true);
-      copy.setAttribute("aria-hidden", "true");
-      copy.querySelectorAll("img").forEach((img) => (img.alt = ""));
-      track.appendChild(copy);
+    const [groupA, groupB] = track.querySelectorAll(".marquee-group");
+    if (!groupA || !groupB || !groupA.offsetWidth) return;
+    while ((track.children.length - 2) * groupA.offsetWidth < needed && track.children.length < 12) {
+      [groupA, groupB].forEach((group) => {
+        const copy = group.cloneNode(true);
+        copy.setAttribute("aria-hidden", "true");
+        copy.querySelectorAll("img").forEach((img) => (img.alt = ""));
+        track.appendChild(copy);
+      });
     }
   });
 }
