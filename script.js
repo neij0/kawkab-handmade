@@ -697,9 +697,10 @@ document.addEventListener("keydown", (event) => {
 /* =========================================================
    Scrollytelling — قسم السرد السينمائي (بين الـ Hero و"الأكثر
    مبيعاً"). صفوف الصور (Marquee) تتحرك بـ CSS بحت طول الوقت —
-   هذا الملف بس يتحكم بشيئين مرتبطين بالسكرول فعلياً:
-   1) شفافية طبقة التعتيم (تعتيم تدريجي ثم رجوع للضوء)
-   2) شفافية النص الذهبي (يظهر بمنتصف الجزء المظلم بس)
+   القسم ينثبت على الشاشة (sticky) مسافة سكرول، وخلالها كل شي مرتبط بالسكرول:
+   1) الصفوف تنزلق يمين ويسار (فوق حركتها التلقائية)
+   2) النص يظهر على مرحلتين، وبينهم خط ذهبي ينرسم
+   3) تكبير خفيف للصور، و 4) تخفت شوي لما يظهر النص
    وبيوقف/يشغّل حركة الصفوف حسب ظهور القسم بالشاشة (توفير أداء).
 
    نتأكد أول شي إن الزائر ما مفعّل "تقليل الحركة" — لو مفعّلها،
@@ -710,72 +711,116 @@ const prefersReducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)",
 ).matches;
 
-// كل مجموعة تتحرك بمقدار عرضها، فلازم المجموعات (ناقص وحدة) تغطي عرض
-// الشاشة كامل، وإلا يطلع فراغ بآخر الصف. بالجوال مجموعتين تكفي، وبالشاشات
-// العريضة نضيف نسخ إضافية حسب الحاجة
-document.querySelectorAll(".marquee-track").forEach((track) => {
-  const first = track.querySelector(".marquee-group");
-  if (!first || !first.offsetWidth) return;
-  while ((track.children.length - 1) * first.offsetWidth < window.innerWidth && track.children.length < 8) {
-    const copy = first.cloneNode(true);
-    copy.setAttribute("aria-hidden", "true");
-    copy.querySelectorAll("img").forEach((img) => (img.alt = ""));
-    track.appendChild(copy);
-  }
-});
+// أقصى مسافة انزلاق للصفوف مع السكرول (بكسل): ثلث الشاشة، وبحد أقصى 480
+const marqueeShiftRange = () => Math.min(window.innerWidth * 0.3, 480);
+
+// كل مجموعة تتحرك بمقدار عرضها، والصف كامل ينزلق لليسار لحد marqueeShiftRange
+// مع السكرول. فلازم المجموعات (ناقص وحدة) تغطي عرض الشاشة + مسافة الانزلاق،
+// وإلا يطلع فراغ بآخر الصف. نضيف نسخ حسب الحاجة (وعند تكبير النافذة)
+function fillMarqueeRows() {
+  const needed = window.innerWidth + marqueeShiftRange();
+  document.querySelectorAll(".marquee-track").forEach((track) => {
+    const first = track.querySelector(".marquee-group");
+    if (!first || !first.offsetWidth) return;
+    while ((track.children.length - 1) * first.offsetWidth < needed && track.children.length < 10) {
+      const copy = first.cloneNode(true);
+      copy.setAttribute("aria-hidden", "true");
+      copy.querySelectorAll("img").forEach((img) => (img.alt = ""));
+      track.appendChild(copy);
+    }
+  });
+}
+fillMarqueeRows();
+window.addEventListener("resize", fillMarqueeRows, { passive: true });
 
 if (!prefersReducedMotion) {
   const scrollySection = document.getElementById("scrollytelling");
   const scrollyDark = document.getElementById("scrollyDark");
-  const scrollyText = document.getElementById("scrollyText");
-  // السطر الجديد: جلبنا حاوية القطار
   const scrollyMarquee = document.querySelector(".scrollytelling__marquee");
+  const marqueeRows = [...document.querySelectorAll(".marquee-row")];
+  const [lineOne, lineTwo] = document.querySelectorAll(".scrollytelling__line");
+  const ornament = document.querySelector(".scrollytelling__ornament");
 
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+  // تسارع ناعم بالبداية وتباطؤ بالنهاية — الحركة تحس "فخمة" بدل خطية
+  const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+  // تقدّم مرحلة وحدة: 0 قبل a، و 1 بعد b، وناعم بينهم
+  const stage = (p, a, b) => easeOut(clamp((p - a) / (b - a), 0, 1));
+  const round = (n) => Math.round(n * 1000) / 1000;
 
-  // قبل: الطبقة الغامقة كانت تبدأ شفافة وتغمق تدريجياً (وتفتح بالنهاية)،
-  // فكان يطلع فراغ بيج بطول شاشة تقريباً قبل القسم وبعده.
-  // الحين: الخلفية غامقة دايماً (تكمّل غمقان فيديو الهيرو بدون فاصل)،
-  // والصور والنص بس يظهرون بنعومة وقت دخول القسم للشاشة.
+  // الخلفية غامقة دايماً (تكمّل غمقان فيديو الهيرو بدون فراغ بيج)
   scrollyDark.style.opacity = 1;
 
+  // نكتب أي قيمة بس لما تتغير فعلاً (أخف على المتصفح، خصوصاً Safari)
+  const lastWritten = new WeakMap();
+  function setStyle(el, prop, value) {
+    let cache = lastWritten.get(el);
+    if (!cache) lastWritten.set(el, (cache = {}));
+    if (cache[prop] === value) return;
+    cache[prop] = value;
+    if (prop.startsWith("--")) el.style.setProperty(prop, value);
+    else el.style[prop] = value;
+  }
+
+  function revealLine(el, t) {
+    setStyle(el, "opacity", String(round(t)));
+    setStyle(el, "transform", `translate3d(0, ${round((1 - t) * 24)}px, 0)`);
+    setStyle(el, "filter", t >= 1 ? "none" : `blur(${round((1 - t) * 8)}px)`);
+  }
+
   function updateScrollytelling() {
+    const vh = window.innerHeight;
     const rect = scrollySection.getBoundingClientRect();
-    // 0 لما بداية القسم عند أسفل الشاشة ← 1 لما توصل لنص الشاشة تقريباً
-    const entered = clamp((window.innerHeight - rect.top) / (window.innerHeight * 0.6), 0, 1);
-    // نكتب القيمة بس لما تتغير فعلاً — كتابة الشفافية بكل حركة سكرول
-    // على طبقة فيها صور متحركة كانت تربك Safari بالآيفون
-    const value = String(Math.round(entered * 100) / 100);
-    if (scrollyMarquee.style.opacity !== value) {
-      scrollyMarquee.style.opacity = value;
-      scrollyText.style.opacity = value;
-    }
+    const pinDistance = Math.max(1, scrollySection.offsetHeight - vh);
+
+    // entered: 0 لما بداية القسم عند أسفل الشاشة ← 1 لما يوصل لنصها تقريباً
+    const entered = clamp((vh - rect.top) / (vh * 0.6), 0, 1);
+    // p: تقدّم مسافة التثبيت — 0 أول ما ينثبت القسم، 1 لما ينفك
+    const p = clamp(-rect.top / pinDistance, 0, 1);
+    // q: تقدّم من دخول القسم للشاشة لين يطلع منها — للانزلاق المستمر
+    const q = clamp((vh - rect.top) / (scrollySection.offsetHeight + vh), 0, 1);
+
+    // 1) الصفوف تنزلق مع السكرول: الأول والثالث لجهة، والأوسط للجهة الثانية
+    const range = marqueeShiftRange();
+    marqueeRows.forEach((row, i) => {
+      const t = i % 2 === 0 ? q : 1 - q;
+      setStyle(row, "--shift", `${Math.round(-range * t)}px`);
+    });
+
+    // 2) النص على مرحلتين، وبينهم الخط الذهبي ينرسم من المنتصف
+    revealLine(lineOne, stage(p, 0, 0.3));
+    setStyle(ornament, "transform", `scaleX(${round(stage(p, 0.28, 0.48))})`);
+    revealLine(lineTwo, stage(p, 0.4, 0.7));
+
+    // 3) تكبير خفيف للصور كأنك "داخل" المشهد، و
+    // 4) الصور تخفت شوي لما يظهر النص عشان يكون مقروء بوضوح
+    const dim = 1 - 0.3 * stage(p, 0.1, 0.6);
+    setStyle(scrollyMarquee, "opacity", String(round(entered * dim)));
+    setStyle(scrollyMarquee, "transform", `scale(${round(1 + 0.12 * stage(p, 0, 1))})`);
   }
 
   let scrollyTicking = false;
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (!scrollyTicking) {
-        requestAnimationFrame(() => {
-          updateScrollytelling();
-          scrollyTicking = false;
-        });
-        scrollyTicking = true;
-      }
-    },
-    { passive: true },
-  );
+  const requestScrollyUpdate = () => {
+    if (scrollyTicking) return;
+    scrollyTicking = true;
+    requestAnimationFrame(() => {
+      updateScrollytelling();
+      scrollyTicking = false;
+    });
+  };
+  window.addEventListener("scroll", requestScrollyUpdate, { passive: true });
+  window.addEventListener("resize", requestScrollyUpdate, { passive: true });
 
   updateScrollytelling();
 
-  const marqueeTracks = document.querySelectorAll(".marquee-track");
+  // نوقف حركة الصور لما القسم برا الشاشة (توفير بطارية وأداء).
+  // الحركة صارت على المجموعات (.marquee-group) مب على .marquee-track
   const marqueeObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         const playState = entry.isIntersecting ? "running" : "paused";
-        marqueeTracks.forEach((track) => {
-          track.style.animationPlayState = playState;
+        document.querySelectorAll(".marquee-group").forEach((group) => {
+          group.style.animationPlayState = playState;
         });
       });
     },
@@ -849,9 +894,8 @@ if (heroDiscoverBtn && scrollytellingSec && bestsellersSec) {
     const scrollableDistance =
       scrollytellingSec.offsetHeight - window.innerHeight;
 
-    // 2. النقطة الذهبية الجديدة: 35% من القسم
-    // (لحظة اكتمال الظلام وظهور النص بوضوح، قبل أن يبدأ الفيد أوت)
-    const sweetSpot = window.scrollY + rect.top + scrollableDistance * 0.35;
+    // 2. نوقف عند 75% من مسافة التثبيت: السطرين ظاهرين كاملين والخط الذهبي مرسوم
+    const sweetSpot = window.scrollY + rect.top + scrollableDistance * 0.75;
 
     // 3. النزول السلس إلى المشهد
     window.scrollTo({

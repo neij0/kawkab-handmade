@@ -645,7 +645,7 @@ h2 {
    لعرض التأثير كامل وهو مثبّت بالشاشة (sticky) تحتها */
 .scrollytelling {
   position: relative;
-  height: 200vh; /* كان 250vh — قصّرناه مع إلغاء الفراغ البيج قبل وبعد التأثير */
+  height: 190vh; /* مسافة التثبيت (90vh) كلها مستغلة بتأثيرات مرتبطة بالسكرول */
 }
 
 .scrollytelling__sticky {
@@ -708,6 +708,9 @@ h2 {
   display: flex;
   gap: 1rem;
   flex-shrink: 0;
+  /* انزلاق مرتبط بالسكرول: JS يغيّر --shift على الصف، والخاصية translate
+     تنضاف فوق حركة الـ animation (transform) بدون ما تلغيها */
+  translate: var(--shift, 0px) 0;
   will-change: transform;
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
@@ -758,12 +761,12 @@ h2 {
 .scrollytelling__text {
   position: relative;
   z-index: 3;
-  max-width: 550px;
+  max-width: 640px;
   padding: 0 1.5rem;
   text-align: center;
 
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+  font-size: clamp(1.7rem, 4.2vw, 2.8rem);
 
   /* نفس الذهبي الفاتح المستخدم فوق الغامق بالهيرو — عشان الألوان موحّدة بكل الموقع */
   color: var(--color-gold-light);
@@ -774,14 +777,33 @@ h2 {
     0px 0px 15px rgba(0, 0, 0, 0.9);
 
   line-height: 1.6;
+}
+
+/* كل سطر يبدأ مخفي: شفاف، نازل شوي، ومغبّش — ويتوضح مع السكرول */
+.scrollytelling__line {
+  display: block;
   opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  filter: blur(8px);
+}
+
+/* خط ذهبي بنقاط (نفس فاصل العناوين) ينرسم من المنتصف بين السطرين */
+.scrollytelling__ornament {
+  display: block;
+  width: 140px;
+  height: 12px;
+  margin: 0.6rem auto;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12'%3E%3Cg fill='%23ebcb8b'%3E%3Crect x='0' y='5.5' width='46' height='1'/%3E%3Ccircle cx='53' cy='6' r='2'/%3E%3Ccircle cx='60' cy='6' r='3'/%3E%3Ccircle cx='67' cy='6' r='2'/%3E%3Crect x='74' y='5.5' width='46' height='1'/%3E%3C/g%3E%3C/svg%3E")
+    center / contain no-repeat;
+  transform: scaleX(0);
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.8));
 }
 
 /* تبسيط بسيط بالجوال — صور أصغر ومسافة سكرول أقصر، بس الحركة
    نفسها (CSS) خفيفة جداً على الأداء أصلاً، فما احتجنا نلغيها */
 @media (max-width: 900px) {
   .scrollytelling {
-    height: 160vh;
+    height: 170vh;
   }
 
   .marquee-img {
@@ -807,8 +829,15 @@ h2 {
 
   .scrollytelling__dark,
   .scrollytelling__marquee,
-  .scrollytelling__text {
+  .scrollytelling__text,
+  .scrollytelling__line {
     opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  .scrollytelling__ornament {
+    transform: none;
   }
 
   .marquee-group {
