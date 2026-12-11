@@ -1033,6 +1033,98 @@ h2 {
   height: 1px;
 }
 
+/* ===== Catalog Search ===== */
+.catalog-search {
+  position: relative;
+  max-width: 460px;
+  margin: 0 auto 1.25rem;
+}
+
+.catalog-search__icon {
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  width: 1.15rem;
+  height: 1.15rem;
+  transform: translateY(-50%);
+  fill: none;
+  stroke: var(--color-copper);
+  stroke-width: 2;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.catalog-search__input {
+  width: 100%;
+  padding: 0.8rem 2.9rem;
+  font-family: var(--font-body);
+  font-size: 1rem; /* 16px على الأقل عشان آيفون ما يكبّر الصفحة لما تضغط */
+  color: var(--color-ink);
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.catalog-search__input::placeholder {
+  color: var(--color-copper);
+  opacity: 0.75;
+}
+
+.catalog-search__input:focus {
+  border-color: var(--color-gold);
+  box-shadow: 0 0 0 3px rgba(173, 129, 39, 0.18);
+}
+
+/* نخفي زر المسح الافتراضي للمتصفح — عندنا زر خاص */
+.catalog-search__input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.catalog-search__clear {
+  position: absolute;
+  top: 50%;
+  left: 0.6rem;
+  width: 2rem;
+  height: 2rem;
+  transform: translateY(-50%);
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-copper);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.catalog-search__clear:hover {
+  background: rgba(173, 129, 39, 0.12);
+}
+
+.catalog-search__clear[hidden] {
+  display: none;
+}
+
+.catalog-empty {
+  text-align: center;
+  padding: 2rem 1rem 1rem;
+  color: var(--color-copper);
+}
+
+.catalog-empty[hidden] {
+  display: none;
+}
+
+.catalog-empty p {
+  margin-bottom: 1rem;
+  font-size: 1.05rem;
+}
+
 /* ===== Filters ===== */
 .filters {
   display: flex;

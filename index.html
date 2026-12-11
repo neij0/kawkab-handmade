@@ -418,12 +418,49 @@
         <p>تصفح مجموعتنا الكاملة</p>
       </div>
 
+      <div class="catalog-search" role="search">
+        <svg class="catalog-search__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+        </svg>
+        <input
+          type="search"
+          id="catalogSearch"
+          class="catalog-search__input"
+          placeholder="ابحث عن منتج… مثلاً: صندل، مسك"
+          aria-label="ابحث في المنتجات"
+          autocomplete="off"
+          enterkeyhint="search"
+        />
+        <button
+          type="button"
+          id="catalogSearchClear"
+          class="catalog-search__clear"
+          aria-label="مسح البحث"
+          hidden
+        >
+          ×
+        </button>
+      </div>
+
       <div class="filters" id="filters">
         <!-- تُبنى تلقائياً حسب الفئات الموجودة بالمنتجات -->
       </div>
 
       <div class="catalog-grid" id="catalogGrid">
         <!-- تُبنى تلقائياً من script.js عبر مصفوفة allProducts -->
+      </div>
+
+      <!-- يبان بس لو البحث ما لقى أي منتج -->
+      <div class="catalog-empty" id="catalogEmpty" hidden aria-live="polite">
+        <p>ما لقينا منتج بهذا الاسم.</p>
+        <a
+          class="btn catalog-empty__btn"
+          href="https://wa.me/249900087466"
+          target="_blank"
+          rel="noopener"
+          >اسألنا عبر واتساب</a
+        >
       </div>
 
       <!-- يبان بس بفلتر "الكل" (لتحسين سرعة تحميل الصفحة مع 48 منتج) —

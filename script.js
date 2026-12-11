@@ -535,13 +535,70 @@ filtersContainer.addEventListener("click", function (event) {
   });
   clickedButton.classList.add("active");
 
-  // نفلتر المنتجات حسب الفئة المختارة
-  const isAll = selectedCategory === "الكل";
-  const filtered = isAll
-    ? allProducts
-    : allProducts.filter((p) => p.category === selectedCategory);
+  activeCategory = selectedCategory;
+  applyCatalogFilters();
+});
 
-  renderCatalog(filtered, { paginate: isAll });
+/* =========================================================
+   البحث — يشتغل مع الفلتر مع بعض (مثلاً: فئة "عطور" + "مسك").
+   نوحّد الكتابة العربية قبل المقارنة عشان "خمره" تلقى "خمرة"،
+   و"أ/إ/آ" كلها "ا"، ونتجاهل التشكيل والتطويل.
+   ========================================================= */
+const searchInput = document.getElementById("catalogSearch");
+const searchClearBtn = document.getElementById("catalogSearchClear");
+const catalogEmpty = document.getElementById("catalogEmpty");
+let activeCategory = "الكل";
+
+function normalizeArabic(text) {
+  return text
+    .toLowerCase()
+    .replace(/[\u064B-\u0652\u0670\u0640]/g, "") // تشكيل + تطويل
+    .replace(/[أإآٱ]/g, "ا")
+    .replace(/ة/g, "ه")
+    .replace(/ى/g, "ي")
+    .replace(/ؤ/g, "و")
+    .replace(/ئ/g, "ي")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+// نجهز نص البحث لكل منتج مرة وحدة بس
+const searchIndex = new Map(
+  allProducts.map((p) => [p, normalizeArabic(`${p.name} ${p.category}`)]),
+);
+
+function applyCatalogFilters() {
+  const query = normalizeArabic(searchInput.value);
+  const words = query ? query.split(" ") : [];
+  const isAll = activeCategory === "الكل";
+
+  const filtered = allProducts.filter((p) => {
+    if (!isAll && p.category !== activeCategory) return false;
+    const haystack = searchIndex.get(p);
+    return words.every((w) => haystack.includes(w));
+  });
+
+  // "عرض المزيد" بس لما نعرض كل المنتجات بدون بحث
+  renderCatalog(filtered, { paginate: isAll && !query });
+  catalogEmpty.hidden = filtered.length > 0;
+  searchClearBtn.hidden = !searchInput.value;
+}
+
+searchInput.addEventListener("input", applyCatalogFilters);
+
+// زر "بحث" بكيبورد الجوال يقفل الكيبورد عشان النتائج تبان
+searchInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") searchInput.blur();
+  if (event.key === "Escape" && searchInput.value) {
+    searchInput.value = "";
+    applyCatalogFilters();
+  }
+});
+
+searchClearBtn.addEventListener("click", () => {
+  searchInput.value = "";
+  applyCatalogFilters();
+  searchInput.focus();
 });
 
 /* =========================================================
